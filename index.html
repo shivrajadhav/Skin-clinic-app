@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b73">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skin Clinic">
+<title>Skin Clinic</title><style id="pg">
+/* ---- beautify ---- */
+:root{--sh:0 8px 22px -10px rgba(15,107,115,.45);--blush:#fdecef}
+body{background:linear-gradient(#d9eeee,#f6fbfb 260px) fixed;padding-bottom:96px}
+header{display:flex;gap:12px;align-items:center;padding:16px 18px 22px;border-radius:0 0 26px 26px;overflow:hidden;background:linear-gradient(135deg,#0f6b73 0%,#128a8f 60%,#3fb2ab 100%);box-shadow:0 10px 26px -12px rgba(10,79,86,.7)}
+header::before,header::after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.09}
+header::before{width:150px;height:150px;right:-40px;top:-60px}header::after{width:90px;height:90px;right:70px;bottom:-50px}
+header .lg{flex:0 0 46px;height:46px;border-radius:14px;background:#ffffff26;display:grid;place-items:center;border:1px solid #ffffff55}
+header b{font-size:19px;line-height:1.2;letter-spacing:.2px}header small{font-size:12.5px}
+main{padding:14px}
+.card{border:0;border-radius:18px;box-shadow:var(--sh);padding:14px 15px}
+h3{display:flex;align-items:center;gap:8px;font-size:16px}h3::before{content:"";width:5px;height:16px;border-radius:3px;background:linear-gradient(var(--teal),#3fb2ab)}
+input,select,textarea{border:1.5px solid #d4e6e7;border-radius:12px;background:#f9fdfd;padding:11px 12px;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px #0f6b7326;background:#fff}
+label{font-weight:600;font-size:12.5px;margin-top:10px}
+.btn{border-radius:14px;padding:13px 14px;background:linear-gradient(135deg,#0f6b73,#17969a);box-shadow:0 8px 18px -8px rgba(15,107,115,.7);transition:.12s}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:#e4f3f3;box-shadow:none}.btn.wa{background:linear-gradient(135deg,#1fa855,#2fcb72);box-shadow:0 8px 18px -8px rgba(31,168,85,.7)}.btn.red{background:var(--blush);box-shadow:none}
+.chip{padding:7px 12px;border-radius:20px;background:#f3fafa;transition:.12s}
+.chip.on{background:linear-gradient(135deg,#0f6b73,#17969a);box-shadow:0 5px 12px -6px rgba(15,107,115,.8)}
+.med{border:0;border-left:4px solid #3fb2ab;border-radius:12px;background:#f3fafa;padding:10px}
+.stats div{border-radius:18px;padding:12px 6px;color:#0a4f56;font-size:12.5px;box-shadow:var(--sh)}
+.stats div:nth-child(1){background:linear-gradient(145deg,#d6f1ef,#fff)}.stats div:nth-child(2){background:linear-gradient(145deg,#fde3e9,#fff)}.stats div:nth-child(3){background:linear-gradient(145deg,#e6e0f7,#fff)}
+.stats b{font-size:28px}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:16px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#b83a5a,#e0708a);box-shadow:0 12px 24px -12px rgba(184,58,90,.8)}
+.hero::after{content:"";position:absolute;right:-30px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:#fff;opacity:.14}
+.hero small{opacity:.9}.hero b{display:block;font-size:20px;margin:2px 0}.hero span{font-size:14px}
+.av{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(135deg,#0f6b73,#3fb2ab)}
+.item{gap:12px}
+nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:0;border-radius:24px;padding:6px;gap:2px;box-shadow:0 12px 30px -8px rgba(10,79,86,.5);background:#ffffffee;backdrop-filter:blur(10px)}
+nav button{border-radius:18px;padding:7px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:1px;transition:.15s}
+nav button i{font-style:normal;font-size:19px}
+nav button.on{border-top:0;background:#e1f3f2;color:var(--teal2)}
+#modal{background:#0a2a2d99;backdrop-filter:blur(3px)}#modal .in{border-radius:22px;padding:14px}
+</style>
+<style>
+:root{--teal:#0f6b73;--teal2:#0a4f56;--mint:#e4f3f3;--rose:#c2415d;--ink:#17292b;--mute:#5d7274;--line:#cfe0e1;--bg:#f3f9f9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:76px}
+header{background:var(--teal);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+header b{font-size:18px;display:block}header small{opacity:.85}
+main{padding:12px;max-width:640px;margin:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;border:0;background:none;padding:12px 2px;font-size:13px;color:var(--mute)}
+nav button.on{color:var(--teal);font-weight:700;border-top:3px solid var(--teal)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.stats{display:flex;gap:8px;margin-bottom:10px}.stats div{flex:1;background:var(--mint);border-radius:12px;padding:10px;text-align:center}
+.stats b{font-size:24px;display:block;color:var(--teal2)}
+label{font-size:13px;color:var(--mute);display:block;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{border:0;border-radius:10px;padding:12px 14px;font:inherit;font-weight:600;background:var(--teal);color:#fff;width:100%;margin-top:8px}
+.btn.alt{background:var(--mint);color:var(--teal2)}.btn.wa{background:#1fa855}.btn.red{background:#fde8ec;color:var(--rose)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 10px;font-size:13px}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.med{border:1px dashed var(--line);border-radius:10px;padding:8px;margin-top:8px;background:#fafdfd}
+.item{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.item small{color:var(--mute)}
+h3{margin:4px 0 8px;color:var(--teal2)}
+#modal{position:fixed;inset:0;background:#0008;z-index:20;display:none;overflow:auto;padding:10px}
+#modal .in{background:#fff;max-width:640px;margin:auto;border-radius:12px;padding:12px}
+.sheet{font-size:14px;color:#000;padding:6px}
+.sh-h{text-align:center;border-bottom:3px double var(--teal);padding-bottom:8px}
+.sh-h b{font-size:22px;color:var(--teal2)}
+.sheet table{width:100%;border-collapse:collapse;margin-top:8px}
+.sheet th,.sheet td{border-bottom:1px solid #ccd;padding:5px 3px;text-align:left;font-size:13px}
+.sheet .rx{font-size:28px;color:var(--teal2);font-weight:700;margin-top:8px}
+.sig{margin-top:40px;text-align:right}
+@media print{body{background:#fff;padding:0}header,nav,main,.noprint{display:none!important}
+#modal{position:static;display:block!important;background:none;padding:0}#modal .in{box-shadow:none;max-width:none;padding:0}}
+
+.sp{position:relative;overflow:hidden;display:flex;flex-direction:column;color:#16292b;background:#fff;border:1.5px solid var(--th);border-radius:6px;font-size:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sp::before{content:"\211E";position:absolute;right:8%;top:34%;font-size:240px;line-height:1;color:var(--th);opacity:.05;pointer-events:none}
+.sp-top{display:flex;gap:10px;align-items:center;padding:12px 14px;color:#fff;background:linear-gradient(120deg,var(--th),color-mix(in srgb,var(--th) 62%,#000))}
+.sp-n{font-size:1.55em;font-weight:800;line-height:1.15}.sp-t{font-size:.85em;opacity:.9}
+.sp-doc{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;padding:7px 14px;background:color-mix(in srgb,var(--th) 10%,#fff);border-bottom:2px solid var(--th);font-size:.9em}
+.sp-pt{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px;border-bottom:1px dashed var(--th)}
+.sp-pt>div{min-width:22%}.sp-pt .w{min-width:100%}.sp-pt small{display:block;color:#5d7274;font-size:.72em}
+.sp-bd{flex:1;padding:8px 14px}.sp .rx{font-size:2.2em;font-weight:700;color:var(--th);line-height:1}
+.sp table{width:100%;border-collapse:collapse;margin-top:6px}
+.sp th{background:color-mix(in srgb,var(--th) 12%,#fff);color:var(--th);text-align:left;font-size:.8em;padding:5px 4px}
+.sp td{border-bottom:1px solid #d5e3e4;padding:6px 4px;font-size:.95em;vertical-align:top}
+.sp-ft{padding:8px 14px 10px;border-top:2px solid var(--th);background:color-mix(in srgb,var(--th) 6%,#fff)}
+.sp-opd{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sp-opd div{border:1px solid var(--th);border-radius:6px;padding:4px 7px;font-size:.78em;background:#fff}
+.sp-sg{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;margin-top:8px;font-size:.78em}
+.sp .sig{margin:0;text-align:center;border-top:1px solid #000;padding-top:3px;min-width:34%}
+.sp[data-s=A5],.sp[data-s=Half]{font-size:12px}.sp[data-s=A6]{font-size:9.5px}.sp[data-s=Thermal]{font-size:11px;width:74mm;margin:auto}
+.sp[data-s=A6] .sp::before,.sp[data-s=Thermal]::before{font-size:120px}
+.sp[data-s=Thermal] .sp-opd{grid-template-columns:1fr}
+.sp.bill::before{content:"\20B9"}.sp .r{text-align:right;white-space:nowrap}.sp .bt td{border:0;padding:3px 4px}.sp .gt td{font-size:1.2em;font-weight:800;color:var(--th);border-top:2px solid var(--th)}.sp .paid{display:inline-block;border:2px solid #1f7a4d;color:#1f7a4d;font-weight:800;padding:2px 10px;border-radius:6px;transform:rotate(-6deg)}
+.bfr{display:flex;gap:6px;margin-bottom:6px}.bfr input{margin:0}.bfr .x{width:auto;padding:0 12px}
+@media print{.sp[data-s=A4]{min-height:281mm}.sp[data-s=A5]{min-height:196mm}.sp[data-s=A6]{min-height:138mm}.sp[data-s=Letter]{min-height:264mm}.sp[data-s=Half]{min-height:200mm}}
+@media(min-width:900px){nav{top:0;bottom:0;left:0;right:auto;width:190px;flex-direction:column;justify-content:flex-start;padding:90px 8px 8px;border-radius:0 22px 22px 0}
+nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;font-size:14px;padding:12px}header{padding-left:210px}main{margin-left:200px;max-width:900px;margin-right:auto}body{padding-bottom:20px}}
+</style><style id="lockcss">
+body.locked>*:not(#lock){visibility:hidden}
+#lock{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 16px;background:linear-gradient(160deg,#0a4f56 0%,#0f6b73 48%,#17969a 100%);color:#fff;overflow:auto;text-align:center}
+#lock .lk-logo{width:58px;height:58px;border-radius:18px;background:#ffffff26;border:1px solid #ffffff55;display:grid;place-items:center}
+#lock .lk-n{font-size:16px;font-weight:600}
+#lock h2{margin:4px 0 0;font-size:22px}
+#lock p{margin:0;max-width:320px;min-height:4em;font-size:13.5px;line-height:1.45;opacity:.92}
+#lock p.err{color:#ffd9df;font-weight:700;opacity:1}
+#lock .lk-d{display:flex;gap:16px;margin:8px 0 6px}
+#lock .lk-g{display:flex;gap:8px}
+#lock .lk-d i{width:13px;height:13px;border-radius:50%;border:2px solid #ffffffaa;transition:.12s}
+#lock .lk-d i.on{background:#fff;border-color:#fff;transform:scale(1.12)}
+#lock .lk-d.shake{animation:lkshake .4s}
+@keyframes lkshake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#lock .lk-pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px;margin-top:4px}
+#lock .lk-pad button{height:58px;border:0;border-radius:18px;background:#ffffff22;color:#fff;font:600 24px inherit;font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#lock .lk-pad button:active{background:#ffffff55}
+#lock .lk-pad button:disabled{opacity:.4}
+@media (max-height:660px){#lock{gap:5px}#lock .lk-logo{width:44px;height:44px}#lock .lk-pad{gap:9px}#lock .lk-pad button{height:48px;font-size:22px}#lock p{min-height:3.6em}}
+@media (prefers-reduced-motion:reduce){#lock .lk-d.shake{animation:none}}
+@media print{#lock{display:none!important}}
+</style>
+<style id="hfcss">
+.sp-fn{margin-top:8px;padding-top:6px;border-top:1px dashed color-mix(in srgb,var(--th) 45%,#fff);text-align:center;font-size:.78em;color:#3a4f52}
+</style>
+</head><body>
+<header><div class="lg"><svg viewBox="0 0 64 64" width="30" height="30"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M32 54C20 46 14 34 18 20c8 2 13 8 14 16 1-8 6-14 14-16 4 14-2 26-14 34z"/><path d="M32 54V30"/></g></svg></div><div style="position:relative"><b id="hn">Skin Clinic</b><small id="hs"></small></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="modal"><div class="in" id="mc"></div></div>
+<datalist id="medlist"></datalist>
+<script>
+const SEED=["Acstop Serum 30ML","Actame C Face Wash","Agni Shield Ultra Sunscreen Gel","Ailement HC Cap","ALLYNmax Cream","Bengel AC 2.5% Gel 30g","Betnesol Forte Tablet","BFNL Cream 30g","Bilatis 20mg Tablet","Briscort Tab","Citrate 1000 Tab","Cleargel 1% Gel 20g","Cleargel AP Gel 15g","Cleargel Nico Gel 20g","Clonate Ointment 20g","Clonate-F Cream 10g","Dermadew Acne Face Wash","Dermadew Acne Soap","Dermadew AHF shampoo","Dermadew BACT Soap","Dermadew Glow Face Wash","Dermadew Hair Serum","Dermadew MF Serum","Dermadew MX 5","Dermadew Shampoo","DK Gel 30g","Elight TM Body Lotion","Eumosone Cream 15g","Eumosone-M Cream 15g","Ezhh Cream 30g","Fudic BNF Cream 10g","Fudic Cream 10g","Glutablast Radiance Cream","Glutacept Face Serum","Hairthrive KC Shampoo","Hhderm Cream 10g","Hhfudic Cream 10g"];
+const DX=["Acne / मुरूम","Pigmentation / काळे डाग","Melasma","Freckles","Tinea / दाद","Scabies / खाज","Psoriasis","Eczema","Vitiligo","Warts","Fungal infection","Skin tags","Boils / Abscess","Hair fall","Dandruff","Beard issues","Wrinkles","Excessive sweating","Urticaria / Allergy","Insect bite","Nail disorder","Baldness","Cosmetic"];
+const FQ=["1-0-1","1-1-1","1-0-0","0-0-1","0-1-0","SOS","Apply at night","Apply twice a day","Apply once a day"];
+const K="skinclinic_v1";
+let D=JSON.parse(localStorage.getItem(K)||"null")||{rx:[],meds:SEED.slice(),cfg:{name:"लक्ष्मीनारायण स्किन हेअर क्लिनिक",tag:"त्वचा निरोगी... आत्मविश्वास दुप्पट!",doc:"डॉ. सूरज नारायण भोस",qual:"त्वचारोग चिकित्सक (A)",addr:"श्री मेडिकल शेजारी, जोधपूर मारुती चौक, श्रीगोंदा",ph:"7020432949",opd:"दर सोमवार आणि गुरुवार, संध्याकाळी ७ ते ९"}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert("Storage full or blocked")}};
+
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s);
+
+const DEFOPD=[{p:"श्रीगोंदा – श्री मेडिकल, जोधपूर मारुती चौक",d:"सोमवार व गुरुवार",t:"१० ते ५"},{p:"श्रीगोंदा – श्री मेडिकल, जोधपूर मारुती चौक",d:"सोमवार व गुरुवार",t:"संध्याकाळी ७ ते ९"},{p:"काष्टी – शिवराज मेडिकल शेजारी",d:"मंगळवार व शनिवार",t:"१० ते ५"},{p:"घोगरगाव",d:"दर बुधवार",t:"१० ते ५"}];
+const fixTag=()=>{if(typeof D.cfg.tag==="string")D.cfg.tag=D.cfg.tag.replace(/दुप्ट/g,"दुप्पट");if(D.cfg.name==="लक्ष्मीनारायण स्किन हेयर क्लिनिक")D.cfg.name="लक्ष्मीनारायण स्किन हेअर क्लिनिक";if(D.cfg.bfn===undefined)D.cfg.bfn="Thank you. Get well soon!"};fixTag();
+if(!D.cfg.opds)D.cfg.opds=DEFOPD;D.cfg.opds.forEach(o=>{if(o.p==="काष्टी")o.p="काष्टी – शिवराज मेडिकल शेजारी"});if(!D.cfg.size)D.cfg.size="A4";if(!D.cfg.color)D.cfg.color="#0f6b73";
+const SZ={A4:{l:"A4",s:"A4",m:"8mm"},A5:{l:"A5",s:"A5",m:"7mm"},A6:{l:"A6",s:"A6",m:"5mm"},Letter:{l:"Letter",s:"letter",m:"8mm"},Half:{l:"Half Letter",s:"5.5in 8.5in",m:"7mm"},Thermal:{l:"Thermal 80mm",s:"80mm auto",m:"3mm"}};
+const COL={"#0f6b73":"Teal","#1f7a4d":"Green","#b83a5a":"Rose","#1f5fa8":"Blue","#6a3fa0":"Purple"};
+const applyPage=()=>{const z=SZ[D.cfg.size]||SZ.A4;$("#pg").textContent=`@page{size:${z.s};margin:${z.m}}`};
+const opdText=()=>D.cfg.opds.map(o=>`${o.p}: ${o.d} ${o.t}`).join("; ");
+const opdHtml=()=>D.cfg.opds.map(o=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(o.p)}</b><br><small>${esc(o.d)} · ${esc(o.t)}</small></div>`).join("");
+const defLoc=()=>{const d=new Date().getDay();return d===2||d===6?2:d===3?3:0};
+const today=()=>new Date().toISOString().slice(0,10);
+const fd=d=>d?d.split("-").reverse().join("/"):"";
+let view="home",curRx=null,q="";
+const TABS=[["home","Home","🏠"],["pts","Patients","👥"],["new","New Rx","✚"],["photo","Photos","📷"],["rec","Records","🗂️"],["med","Medicines","💊"],["set","Settings","⚙️"]];
+function nav(){$("#nav").innerHTML=TABS.map(t=>`<button class="${view===t[0]?"on":""}" onclick="go('${t[0]}')"><i>${t[2]}</i>${t[1]}</button>`).join("");
+$("#hn").textContent=D.cfg.name;$("#hs").textContent=D.cfg.doc+" · "+D.cfg.ph;
+$("#medlist").innerHTML=D.meds.map(m=>`<option value="${esc(m)}">`).join("")}
+function go(v){view=v;q="";if(v==="new"&&!curRx)curRx=blank();render()}
+function blank(){return{id:Date.now(),date:today(),loc:defLoc(),name:"",age:"",sex:"F",mob:"",cc:"",dx:[],meds:[{n:"",f:"1-0-1",d:"7",note:""}],adv:"",fu:""}}
+function render(){nav();({home,new:newRx,pts,photo,rec,med,set})[view]();window.scrollTo(0,0)}
+function home(){const t=today(),r=D.rx,due=r.filter(x=>x.fu&&x.fu<=t&&!x.done).sort((a,b)=>a.fu>b.fu?1:-1);
+const dw=new Date().getDay(),od=[1,2,3,4,6].includes(dw),lo=D.cfg.opds[defLoc()]||{p:"",t:""};
+$("#app").innerHTML=`<div class="hero"><small>${new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</small><b>${od?"आजची OPD":"आज OPD नाही"}</b><span>${od?esc(lo.p)+" · "+esc(lo.t):"Next OPD: see timings below"}</span></div><div class="stats"><div><b>${r.filter(x=>x.date===t).length}</b>Today</div><div><b>${r.length}</b>Prescriptions</div><div><b>${new Set(r.map(x=>x.mob||x.name)).size}</b>Patients</div></div>
+<button class="btn" onclick="curRx=blank();go('new')">+ New prescription</button>
+<h3 style="margin-top:16px">Follow-ups due (${due.length})</h3>${due.map(x=>`<div class="card item"><div><b>${esc(x.name)}</b><br><small>Due ${fd(x.fu)} · ${esc(x.dx.join(", "))}</small></div><button class="chip" onclick="fuMsg(${x.id})">WhatsApp</button></div>`).join("")||'<div class="card"><small>No follow-ups due today.</small></div>'}
+<div class="card"><h3>OPD timings</h3>${opdHtml()}</div>`}
+function newRx(){const f=curRx;
+$("#app").innerHTML=`${alBanner(f)}<div class="card"><h3>Patient</h3>
+<label>OPD (ठिकाण)</label><select onchange="curRx.loc=+this.value">${D.cfg.opds.map((o,i)=>`<option value="${i}" ${f.loc==i?"selected":""}>${esc(o.p)} · ${esc(o.t)}</option>`).join("")}</select>
+<label>Name</label><input id="f_name" value="${esc(f.name)}" oninput="curRx.name=this.value" list="plist">
+<datalist id="plist">${[...new Set(D.rx.map(x=>x.name))].map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+<div class="row"><div><label>Age</label><input id="f_age" type="number" value="${esc(f.age)}" oninput="curRx.age=this.value"></div>
+<div><label>Sex</label><select onchange="curRx.sex=this.value">${["F","M","O"].map(s=>`<option ${f.sex===s?"selected":""}>${s}</option>`).join("")}</select></div></div>
+<label>WhatsApp / mobile</label><input type="tel" value="${esc(f.mob)}" oninput="curRx.mob=this.value" onchange="autofill()">
+<label>Complaint</label><input value="${esc(f.cc)}" oninput="curRx.cc=this.value"></div>
+<div class="card"><h3>Diagnosis</h3><div class="chips">${DX.map(d=>`<span class="chip ${f.dx.includes(d)?"on":""}" onclick="tgl('${d}')">${d}</span>`).join("")}</div></div>
+<div class="card"><h3>Medicines</h3>${f.meds.map((m,i)=>`<div class="med"><input list="medlist" placeholder="Medicine name" value="${esc(m.n)}" oninput="curRx.meds[${i}].n=this.value">
+<div class="row"><select onchange="curRx.meds[${i}].f=this.value">${FQ.map(x=>`<option ${m.f===x?"selected":""}>${x}</option>`).join("")}</select><input type="number" placeholder="Days" value="${esc(m.d)}" oninput="curRx.meds[${i}].d=this.value"></div>
+<input placeholder="Note (after food, etc.)" value="${esc(m.note)}" oninput="curRx.meds[${i}].note=this.value" style="margin-top:6px">
+<button class="btn red" onclick="curRx.meds.splice(${i},1);newRx()">Remove</button></div>`).join("")}
+<button class="btn alt" onclick="curRx.meds.push({n:'',f:'1-0-1',d:'7',note:''});newRx()">+ Add medicine</button></div>
+<div class="card"><label>Advice</label><textarea rows="3" oninput="curRx.adv=this.value">${esc(f.adv)}</textarea>
+<label>Follow-up date</label><input type="date" value="${esc(f.fu)}" oninput="curRx.fu=this.value"></div>
+<button class="btn" onclick="saveRx()">${D.rx.some(r=>r.id===curRx.id)?"Update prescription":"Save & preview"}</button>`}
+function tgl(d){const a=curRx.dx,i=a.indexOf(d);i<0?a.push(d):a.splice(i,1);newRx()}
+function autofill(){const p=D.pts.find(x=>x.mob&&x.mob===curRx.mob);if(p&&!curRx.name){curRx.name=p.name;curRx.age=p.age;curRx.sex=p.sex;curRx.pid=p.id;newRx()}}
+function saveRx(){if(!curRx.name.trim()){alert("Enter patient name");return}
+curRx.meds=curRx.meds.filter(m=>m.n.trim());curRx.meds.forEach(m=>{if(!D.meds.includes(m.n))D.meds.push(m.n)});
+{const p=findPt(curRx)||mkPt(curRx);curRx.pid=p.id;p.age=curRx.age||p.age;p.sex=curRx.sex;if(curRx.mob)p.mob=curRx.mob}const i=D.rx.findIndex(x=>x.id===curRx.id);i<0?D.rx.unshift(curRx):D.rx[i]=curRx;save();const id=curRx.id;curRx=null;view="rec";render();show(id)}
+function sheet(x){const c=D.cfg,o=c.opds[x.loc]||c.opds[0]||{p:"",d:"",t:""};return`<div class="sp" data-s="${c.size}" style="--th:${c.color}"><div class="sp-top"><svg viewBox="0 0 64 64" width="46" height="46"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M32 54C20 46 14 34 18 20c8 2 13 8 14 16 1-8 6-14 14-16 4 14-2 26-14 34z"/><path d="M32 54V30"/></g></svg><div><div class="sp-n">${esc(c.name)}</div><div class="sp-t">${esc(c.tag)}</div>${c.hl?`<div class="sp-t">${esc(c.hl)}</div>`:""}</div></div>
+<div class="sp-doc"><b>${esc(c.doc)}</b><span>${esc(c.qual)}</span>${c.reg?`<span>${esc(c.reg)}</span>`:""}<span>☎ ${esc(c.ph)}</span></div>
+<div class="sp-pt"><div><small>Patient</small><b>${esc(x.name)}</b></div><div><small>Age / Sex</small><b>${esc(x.age)} / ${esc(x.sex)}</b></div><div><small>Date</small><b>${fd(x.date)}</b></div>${x.mob?`<div><small>Mobile</small><b>${esc(x.mob)}</b></div>`:""}<div class="w"><small>Seen at</small><b>${esc(o.p)}</b></div>${x.cc?`<div class="w"><small>Complaint</small>${esc(x.cc)}</div>`:""}${x.dx.length?`<div class="w"><small>Diagnosis</small><b>${esc(x.dx.join(", "))}</b></div>`:""}</div>
+<div class="sp-bd"><div class="rx">℞</div><table><tr><th>#</th><th>Medicine</th><th>Dose</th><th>Days</th></tr>${x.meds.map((m,i)=>`<tr><td>${i+1}</td><td><b>${esc(m.n)}</b>${m.note?"<br><small>"+esc(m.note)+"</small>":""}</td><td>${esc(m.f)}</td><td>${esc(m.d)}</td></tr>`).join("")}</table>
+${x.adv?"<p><b>Advice:</b> "+esc(x.adv).replace(/\n/g,"<br>")+"</p>":""}${x.fu?"<p><b>Follow-up:</b> "+fd(x.fu)+"</p>":""}</div>
+<div class="sp-ft"><div class="sp-opd">${c.opds.map(q=>`<div><b>${esc(q.p)}</b><br>${esc(q.d)} · ${esc(q.t)}</div>`).join("")}</div><div class="sp-sg"><div>${esc(c.addr)}</div><div class="sig"><b>${esc(c.doc)}</b></div></div>${c.fn?`<div class="sp-fn">${esc(c.fn).replace(/\n/g,"<br>")}</div>`:""}</div></div>`}
+function show(id){const x=D.rx.find(r=>r.id===id);if(!x)return;applyPage();$("#mc").innerHTML=`<div class="noprint row" style="margin-bottom:8px"><select onchange="D.cfg.size=this.value;save();show(${id})">${Object.keys(SZ).map(k=>`<option value="${k}" ${D.cfg.size===k?"selected":""}>${SZ[k].l}</option>`).join("")}</select><select onchange="D.cfg.color=this.value;save();show(${id})">${Object.keys(COL).map(k=>`<option value="${k}" ${D.cfg.color===k?"selected":""}>${COL[k]}</option>`).join("")}</select></div>`+sheet(x)+`<div class="noprint"><button class="btn" onclick="window.print()">Print / Save as PDF</button><button class="btn wa" onclick="wa(${id})">Send on WhatsApp</button>
+<div class="row"><button class="btn alt" onclick="repeat(${id})">Repeat Rx</button><button class="btn alt" onclick="edit(${id})">Edit prescription</button></div>
+<button class="btn alt" onclick="hfEdit(${id})">✏️ Edit header &amp; footer</button>
+<button class="btn alt" onclick="billOpen(${id})">🧾 ${x.bill?"View bill":"Generate bill"}</button>
+<button class="btn alt" onclick="phView('${x.pid}')">📷 Before / after photos</button>
+<div class="row"><button class="btn red" onclick="del(${id})">Delete</button><button class="btn alt" onclick="closeM()">Close</button></div></div>`;$("#modal").style.display="block"}
+
+const inr=n=>"₹"+(+n||0).toLocaleString("en-IN");
+function billNo(){D.cfg.bn=(D.cfg.bn||0)+1;return "BILL-"+String(D.cfg.bn).padStart(4,"0")}
+function billTot(b){const s=b.items.reduce((t,i)=>t+(+i.a||0),0),d=+b.disc||0;return{s,d,t:Math.max(s-d,0)}}
+let bf=null;
+function billOpen(id){const x=D.rx.find(r=>r.id===id);if(!x)return;if(x.bill){billShow(id);return}bf={id,items:[{n:"Consultation Fee",a:D.cfg.fee||""}],disc:"",mode:"Cash"};billForm()}
+function billEdit(id){bf=JSON.parse(JSON.stringify(D.rx.find(r=>r.id===id).bill));bf.id=id;billForm()}
+function billSum(){const t=billTot(bf);$("#bt").textContent=inr(t.t)}
+function billForm(){const x=D.rx.find(r=>r.id===bf.id);
+$("#mc").innerHTML=`<h3>Bill · ${esc(x.name)}</h3>`+bf.items.map((it,i)=>`<div class="bfr"><input style="flex:2" placeholder="Description" value="${esc(it.n)}" oninput="bf.items[${i}].n=this.value"><input style="flex:1" type="number" inputmode="decimal" placeholder="₹" value="${esc(it.a)}" oninput="bf.items[${i}].a=this.value;billSum()"><button class="btn red x" onclick="bf.items.splice(${i},1);billForm()">✕</button></div>`).join("")
++`<div class="bfr"><button class="btn alt" onclick="bf.items.push({n:'Procedure',a:''});billForm()">+ Procedure</button><button class="btn alt" onclick="bf.items.push({n:'Medicines',a:''});billForm()">+ Medicines</button><button class="btn alt" onclick="bf.items.push({n:'',a:''});billForm()">+ Other</button></div>`
++`<div class="bfr"><div style="flex:1"><label>Discount (₹)</label><input type="number" inputmode="decimal" value="${esc(bf.disc)}" oninput="bf.disc=this.value;billSum()"></div><div style="flex:1"><label>Payment</label><select onchange="bf.mode=this.value">${["Cash","UPI","Card","Pending"].map(m=>`<option ${bf.mode===m?"selected":""}>${m}</option>`).join("")}</select></div></div>`
++`<div class="card"><small>Total payable</small><h3 id="bt" style="font-size:24px">${inr(billTot(bf).t)}</h3></div><button class="btn" onclick="billSave()">Save &amp; show bill</button><button class="btn alt" onclick="show(${x.id})">Back to prescription</button>`;$("#modal").style.display="block"}
+function billSave(){const x=D.rx.find(r=>r.id===bf.id);const items=bf.items.filter(i=>(i.n||"").trim()||+i.a);if(!items.length){alert("Add at least one item");return}
+if(items[0].n==="Consultation Fee"&&+items[0].a)D.cfg.fee=items[0].a;
+x.bill={no:bf.no||billNo(),date:bf.date||today(),items,disc:bf.disc,mode:bf.mode};save();billShow(x.id)}
+function billSheet(x){const c=D.cfg,b=x.bill,o=c.opds[x.loc]||c.opds[0]||{p:"",d:"",t:""},t=billTot(b);return`<div class="sp bill" data-s="${c.size}" style="--th:${c.color}"><div class="sp-top"><svg viewBox="0 0 64 64" width="46" height="46"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M32 54C20 46 14 34 18 20c8 2 13 8 14 16 1-8 6-14 14-16 4 14-2 26-14 34z"/><path d="M32 54V30"/></g></svg><div><div class="sp-n">${esc(c.name)}</div><div class="sp-t">${esc(c.tag)}</div>${c.hl?`<div class="sp-t">${esc(c.hl)}</div>`:""}</div></div>
+<div class="sp-doc"><b>${esc(c.doc)}</b><span>${esc(c.qual)}</span>${c.reg?`<span>${esc(c.reg)}</span>`:""}<span>☎ ${esc(c.ph)}</span></div>
+<div class="sp-pt"><div><small>Bill No.</small><b>${esc(b.no)}</b></div><div><small>Date</small><b>${fd(b.date)}</b></div><div><small>Patient</small><b>${esc(x.name)}</b></div><div><small>Age / Sex</small><b>${esc(x.age)} / ${esc(x.sex)}</b></div>${x.mob?`<div><small>Mobile</small><b>${esc(x.mob)}</b></div>`:""}<div class="w"><small>Seen at</small><b>${esc(o.p)}</b></div></div>
+<div class="sp-bd"><div style="font-weight:800;color:var(--th);font-size:1.3em">BILL / RECEIPT</div><table><tr><th>#</th><th>Description</th><th class="r">Amount</th></tr>${b.items.map((i,k)=>`<tr><td>${k+1}</td><td><b>${esc(i.n)}</b></td><td class="r">${inr(i.a)}</td></tr>`).join("")}</table>
+<table class="bt" style="width:60%;margin-left:auto"><tr><td>Subtotal</td><td class="r">${inr(t.s)}</td></tr>${t.d?`<tr><td>Discount</td><td class="r">− ${inr(t.d)}</td></tr>`:""}<tr class="gt"><td>Total</td><td class="r">${inr(t.t)}</td></tr></table>
+<p><b>Payment:</b> ${esc(b.mode)} ${b.mode==="Pending"?"":`&nbsp; <span class="paid">PAID</span>`}</p></div>
+<div class="sp-ft"><div class="sp-sg"><div>${esc(c.addr)}${c.bfn?"<br>"+esc(c.bfn):""}</div><div class="sig"><b>${esc(c.doc)}</b></div></div></div></div>`}
+function billShow(id){const x=D.rx.find(r=>r.id===id);if(!x||!x.bill)return;applyPage();
+$("#mc").innerHTML=billSheet(x)+`<div class="noprint"><button class="btn" onclick="window.print()">Print / Save as PDF</button><button class="btn wa" onclick="billWa(${id})">Send bill on WhatsApp</button><div class="row"><button class="btn alt" onclick="billEdit(${id})">Edit bill</button><button class="btn red" onclick="billDel(${id})">Delete bill</button></div><div class="row"><button class="btn alt" onclick="show(${id})">Back to prescription</button><button class="btn alt" onclick="closeM()">Close</button></div></div>`;$("#modal").style.display="block"}
+function billDel(id){if(!confirm("Delete this bill?"))return;delete D.rx.find(r=>r.id===id).bill;save();show(id)}
+function billWa(id){const x=D.rx.find(r=>r.id===id),c=D.cfg,b=x.bill,t=billTot(b);if(!x.mob){alert("Add a mobile number first (Edit prescription)");return}
+const m=`*${c.name}*\n${c.doc} (${c.qual})\n☎ ${c.ph}\n\n*BILL / RECEIPT*\nBill No: ${b.no}\nDate: ${fd(b.date)}\nPatient: *${x.name}* (${x.age}/${x.sex})\n\n${b.items.map((i,k)=>`${k+1}. ${i.n} — ${inr(i.a)}`).join("\n")}\n${t.d?`Discount: − ${inr(t.d)}\n`:""}\n*Total: ${inr(t.t)}*\nPayment: ${b.mode}\n\nThank you. Get well soon!\n${c.addr}`;
+open_("https://wa.me/"+num(x.mob)+"?text="+encodeURIComponent(m))}
+function closeM(){phRevoke();$("#modal").style.display="none"}
+function num(m){m=(m||"").replace(/\D/g,"");return m.length===10?"91"+m:m}
+function open_(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+function wa(id){const x=D.rx.find(r=>r.id===id),c=D.cfg;if(!x.mob){alert("Add a mobile number first (Edit)");return}
+const t=`*${c.name}*\n${c.doc} (${c.qual})\n☎ ${c.ph}\n\nPatient: *${x.name}* (${x.age}/${x.sex})\nDate: ${fd(x.date)}\n${x.dx.length?"Diagnosis: "+x.dx.join(", ")+"\n":""}\n*℞*\n${x.meds.map((m,i)=>`${i+1}. ${m.n} — ${m.f} × ${m.d} days${m.note?" ("+m.note+")":""}`).join("\n")}\n${x.adv?"\nAdvice: "+x.adv+"\n":""}${x.fu?"\nFollow-up: "+fd(x.fu):""}\n\n📍 ${(c.opds[x.loc]||c.opds[0]).p}\n${c.addr}`;
+open_("https://wa.me/"+num(x.mob)+"?text="+encodeURIComponent(t))}
+function fuMsg(id){const x=D.rx.find(r=>r.id===id);if(!x.mob){alert("No mobile number saved");return}
+open_("https://wa.me/"+num(x.mob)+"?text="+encodeURIComponent(`नमस्कार ${x.name}, ${D.cfg.name} कडून आठवण: तुमची follow-up तपासणी ${fd(x.fu)} रोजी आहे. OPD: ${opdText()}. संपर्क: ${D.cfg.ph}`))}
+function repeat(id){const x=JSON.parse(JSON.stringify(D.rx.find(r=>r.id===id)));x.id=Date.now();x.date=today();x.fu="";curRx=x;closeM();go("new")}
+function edit(id){curRx=JSON.parse(JSON.stringify(D.rx.find(r=>r.id===id)));closeM();go("new")}
+function del(id){if(confirm("Delete this prescription?")){D.rx=D.rx.filter(r=>r.id!==id);save();closeM();render()}}
+function rec(){const s=q.toLowerCase(),l=D.rx.filter(x=>!s||(x.name+x.mob+x.dx.join(" ")).toLowerCase().includes(s));
+$("#app").innerHTML=`<input placeholder="Search name, mobile, diagnosis" value="${esc(q)}" oninput="q=this.value;recList()" style="margin-bottom:10px"><div id="rl"></div>`;recList()}
+function recList(){const s=q.toLowerCase(),l=D.rx.filter(x=>!s||(x.name+x.mob+x.dx.join(" ")).toLowerCase().includes(s));
+$("#rl").innerHTML=l.map(x=>`<div class="card item" onclick="show(${x.id})"><div class="av">${esc((x.name||"?").trim().charAt(0).toUpperCase())}</div><div style="flex:1"><b>${esc(x.name)}</b> <small>${esc(x.age)}/${esc(x.sex)}</small><br><small>${fd(x.date)} · ${esc(x.dx.join(", ")||"—")}</small></div><span>›</span></div>`).join("")||'<div class="card"><small>No records yet. Save a prescription and it appears here.</small></div>'}
+function med(){$("#app").innerHTML=`<div class="card"><label>Add medicine</label><div class="row"><input id="nm" placeholder="Name"><button class="btn" style="margin:0;flex:0 0 80px" onclick="addMed()">Add</button></div></div>
+<input placeholder="Search medicines" oninput="q=this.value;medList()" style="margin-bottom:10px"><div id="ml"></div>`;medList()}
+function medList(){const s=q.toLowerCase();$("#ml").innerHTML=D.meds.map((m,i)=>[m,i]).filter(a=>a[0].toLowerCase().includes(s)).sort((a,b)=>a[0]>b[0]?1:-1).map(a=>`<div class="card item"><span>${esc(a[0])}</span><button class="chip" onclick="delMed(${a[1]})">Remove</button></div>`).join("")}
+function addMed(){const v=$("#nm").value.trim();if(v&&!D.meds.includes(v)){D.meds.push(v);save();med()}}
+function delMed(i){D.meds.splice(i,1);save();medList()}
+function set(){const c=D.cfg,f=[["name","Clinic name"],["tag","Tagline"],["hl","Extra header line (optional)"],["doc","Doctor"],["qual","Qualification"],["reg","Registration no. / extra doctor line (optional)"],["addr","Address (footer)"],["ph","Phone"],["fn","Footer note on prescription (optional)"],["bfn","Bill footer line (shown on bills)"]];
+$("#app").innerHTML=`<div class="card">${f.map(a=>`<label>${a[1]}</label><input value="${esc(c[a[0]]||"")}" oninput="D.cfg.${a[0]}=this.value;save()">`).join("")}</div>
+<div class="card"><h3>OPD places & timings</h3>${c.opds.map((o,i)=>`<div class="med"><input value="${esc(o.p)}" placeholder="Place" oninput="D.cfg.opds[${i}].p=this.value;save()"><div class="row" style="margin-top:6px"><input value="${esc(o.d)}" placeholder="Days" oninput="D.cfg.opds[${i}].d=this.value;save()"><input value="${esc(o.t)}" placeholder="Time" oninput="D.cfg.opds[${i}].t=this.value;save()"></div><button class="btn red" onclick="D.cfg.opds.splice(${i},1);save();set()">Remove</button></div>`).join("")}<button class="btn alt" onclick="D.cfg.opds.push({p:'',d:'',t:''});save();set()">+ Add OPD</button></div>
+<div class="card"><h3>Prescription print</h3><label>Paper size</label><select onchange="D.cfg.size=this.value;save()">${Object.keys(SZ).map(k=>`<option value="${k}" ${c.size===k?"selected":""}>${SZ[k].l}</option>`).join("")}</select><label>Theme colour</label><select onchange="D.cfg.color=this.value;save()">${Object.keys(COL).map(k=>`<option value="${k}" ${c.color===k?"selected":""}>${COL[k]}</option>`).join("")}</select></div>
+<div class="card"><h3>Backup</h3><small>Records stay on this phone. Download a backup regularly. This backup does not include photos (see Photos backup below).</small>
+<button class="btn" onclick="bk()">Download backup</button><label class="btn alt" style="display:block;text-align:center;margin-top:8px">Restore backup<input type="file" accept=".json" hidden onchange="rs(this.files[0])"></label></div>
+<div class="card"><h3>Photos backup</h3><small>Before/after photos are not in the normal backup. Download them separately. On a new phone: Restore backup first, then Restore photos.</small>
+<button class="btn" onclick="phBk()">Download photos</button><label class="btn alt" style="display:block;text-align:center;margin-top:8px">Restore photos<input type="file" accept=".zip,application/zip" multiple hidden onchange="phRs([...this.files]);this.value=''"></label><small id="phst" style="display:block;margin-top:6px"></small></div>`;phStat()}
+function bk(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="skin-clinic-backup-"+today()+".json";a.click()}
+function rs(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.rx||!d.cfg)throw 0;D=d;fixTag();migrate();if(!D.cfg.opds)D.cfg.opds=DEFOPD;D.cfg.opds.forEach(o=>{if(o.p==="काष्टी")o.p="काष्टी – शिवराज मेडिकल शेजारी"});if(!D.cfg.size)D.cfg.size="A4";if(!D.cfg.color)D.cfg.color="#0f6b73";save();render();alert("Restored")}catch(e){alert("Not a valid backup file")}};r.readAsText(f)}
+function migrate(){if(!D.pts)D.pts=[];D.rx.slice().reverse().forEach(x=>{if(!x.pid||!D.pts.some(p=>p.id===x.pid)){const p=findPt(x)||mkPt(x);x.pid=p.id}});save()}
+function newPid(){let m=0;D.pts.forEach(p=>{const n=+p.id.slice(2);if(n>m)m=n});return"P-"+String(m+1).padStart(4,"0")}
+function findPt(x){return D.pts.find(p=>(x.pid&&p.id===x.pid)||(x.mob&&p.mob===x.mob)||(!x.mob&&x.name&&p.name.toLowerCase()===x.name.toLowerCase()))}
+function mkPt(x){const p={id:newPid(),name:x.name||"",age:x.age,sex:x.sex,mob:x.mob||"",addr:"",hx:"",alg:"",ongoing:"",created:today()};D.pts.push(p);return p}
+function alBanner(f){const p=findPt(f);return p&&p.alg?`<div class="card" style="background:#fde8ec;border-color:#c2415d"><b>⚠ Allergies:</b> ${esc(p.alg)}</div>`:""}
+function pts(){$("#app").innerHTML=`<button class="btn" onclick="ptForm()">+ Register new patient</button><input placeholder="Search name, phone or patient ID" value="${esc(q)}" oninput="q=this.value;ptList()" style="margin:10px 0"><div id="pl"></div>`;ptList()}
+function ptList(){const s=q.toLowerCase(),l=D.pts.filter(p=>!s||(p.name+" "+p.mob+" "+p.id).toLowerCase().includes(s));
+$("#pl").innerHTML=l.length?l.map(p=>`<div class="card item" onclick="ptView('${p.id}')"><div class="av">${esc((p.name||"?").charAt(0).toUpperCase())}</div><div style="flex:1"><b>${esc(p.name)}</b> <small>${esc(p.age)}/${esc(p.sex)}</small><br><small>${p.id} · ${esc(p.mob)} · ${D.rx.filter(r=>r.pid===p.id).length} visits</small></div>${p.alg?'<span class="chip" style="color:#c2415d">⚠</span>':""}</div>`).join(""):"<small>No patients found.</small>"}
+let pf=null;
+function ptForm(id){pf=id?{...D.pts.find(p=>p.id===id)}:{id:"",name:"",age:"",sex:"F",mob:"",addr:"",hx:"",alg:"",ongoing:""};
+$("#mc").innerHTML=`<h3>${id?"Edit patient "+esc(id):"Register patient"}</h3>`+[["name","Name","text"],["age","Age","number"],["mob","Phone","tel"],["addr","Address / contact details","text"]].map(a=>`<label>${a[1]}</label><input type="${a[2]}" value="${esc(pf[a[0]])}" oninput="pf.${a[0]}=this.value">`).join("")
++`<label>Gender</label><select onchange="pf.sex=this.value">${["F","M","O"].map(x=>`<option ${pf.sex===x?"selected":""}>${x}</option>`).join("")}</select>`
++[["hx","Medical history & previous treatments"],["alg","Allergies"],["ongoing","Ongoing medications"]].map(a=>`<label>${a[1]}</label><textarea rows="2" oninput="pf.${a[0]}=this.value">${esc(pf[a[0]])}</textarea>`).join("")
++`<button class="btn" onclick="ptSave()">Save patient</button><button class="btn alt" onclick="closeM()">Cancel</button>`;$("#modal").style.display="block"}
+function ptSave(){if(!pf.name.trim()){alert("Enter patient name");return}
+if(pf.id){const i=D.pts.findIndex(p=>p.id===pf.id);D.pts[i]=pf}else{pf.id=newPid();pf.created=today();D.pts.push(pf)}
+save();ptView(pf.id);if(view==="pts")ptList()}
+function ptView(id){const p=D.pts.find(x=>x.id===id);if(!p)return;const v=D.rx.filter(r=>r.pid===id).sort((a,b)=>a.date<b.date?1:-1);
+$("#mc").innerHTML=`<div class="item"><div class="av">${esc((p.name||"?").charAt(0).toUpperCase())}</div><div style="flex:1"><b>${esc(p.name)}</b><br><small>${p.id} · ${esc(p.age)}/${esc(p.sex)} · ${esc(p.mob)}</small></div></div>${p.alg?`<div class="card" style="background:#fde8ec"><b>⚠ Allergies:</b> ${esc(p.alg)}</div>`:""}`
++[["Address",p.addr],["History",p.hx],["Ongoing medications",p.ongoing]].filter(a=>a[1]).map(a=>`<p><small>${a[0]}</small><br>${esc(a[1])}</p>`).join("")
++`<div class="row"><button class="btn" onclick="ptRx('${id}')">New Rx</button><button class="btn alt" onclick="ptForm('${id}')">Edit</button></div><button class="btn alt" onclick="phView('${id}')">📷 Before / after photos</button><h3 style="margin-top:14px">Visits (${v.length})</h3>`
++(v.map(r=>`<div class="card item" onclick="show(${r.id})"><div><b>${fd(r.date)}</b><br><small>${esc(r.dx.join(", ")||r.cc)} · ${r.meds.length} medicines</small></div></div>`).join("")||"<small>No visits yet.</small>")
++`<button class="btn alt" onclick="closeM()">Close</button>`;$("#modal").style.display="block"}
+function ptRx(id){const p=D.pts.find(x=>x.id===id);curRx=blank();Object.assign(curRx,{pid:id,name:p.name,age:p.age,sex:p.sex,mob:p.mob});closeM();go("new")}
+const AREAS=["Face","Scalp","Neck","Chest","Back","Abdomen","Arms","Hands","Legs","Feet","Nails","Other"];
+let _db,ph={pid:"",list:[],sel:[],area:"Face",date:"",note:"",f:"",urls:[]};
+function idb(){return _db||(_db=new Promise((res,rej)=>{const r=indexedDB.open("skinclinic_photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+function phTx(mode,fn){return idb().then(db=>new Promise((res,rej)=>{const t=db.transaction("p",mode);let out;const r=fn(t.objectStore("p"));if(r)r.onsuccess=()=>{out=r.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}))}
+const phCmp=(a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id;
+const phAll=pid=>phTx("readonly",s=>s.getAll()).then(a=>a.filter(x=>x.pid===pid).sort(phCmp));
+const phPut=r=>phTx("readwrite",s=>{s.put(r)});
+const phDel=id=>phTx("readwrite",s=>{s.delete(id)});
+function phRevoke(){ph.urls.forEach(u=>URL.revokeObjectURL(u));ph.urls=[]}
+async function phView(pid){if(ph.pid!==pid){ph.sel=[];ph.f=""}ph.pid=pid;ph.date=ph.date||today();try{ph.list=await phAll(pid)}catch(e){alert("Photo storage unavailable: "+e.message);return}phRender()}
+function phRender(){const p=D.pts.find(x=>x.id===ph.pid);phRevoke();
+const L=ph.list.filter(x=>!ph.f||x.area===ph.f),sel=ph.sel.map(id=>ph.list.find(x=>x.id===id)).filter(Boolean).sort(phCmp);
+const u=x=>{const s=URL.createObjectURL(x.blob);ph.urls.push(s);return s};
+const cmp=sel.length==2?`<div class="card"><h3>Before / After</h3><div class="row"><div><small>BEFORE · ${fd(sel[0].date)} · ${esc(sel[0].area)}</small><img src="${u(sel[0])}" style="width:100%;border-radius:10px"></div><div><small>AFTER · ${fd(sel[1].date)} · ${esc(sel[1].area)}</small><img src="${u(sel[1])}" style="width:100%;border-radius:10px"></div></div><small>${Math.round((new Date(sel[1].date)-new Date(sel[0].date))/864e5)} days apart</small><button class="btn alt" onclick="ph.sel=[];phRender()">Clear selection</button></div>`:`<small>Tap two photos to compare them side by side.</small>`;
+$("#mc").innerHTML=`<h3>Skin photos · ${esc(p.name)}</h3>`
++(p.consent?`<small>✔ Photography consent recorded ${fd(p.consent)}</small><div class="card"><div class="row"><div><label>Body area</label><select onchange="ph.area=this.value">${AREAS.map(a=>`<option ${ph.area===a?"selected":""}>${a}</option>`).join("")}</select></div><div><label>Date</label><input type="date" value="${esc(ph.date)}" onchange="ph.date=this.value||today()"></div></div><label>Note</label><input value="${esc(ph.note)}" oninput="ph.note=this.value"><div class="row"><label class="btn" style="display:block;text-align:center">📷 Camera<input type="file" accept="image/*" capture="environment" hidden onchange="phAdd(this.files)"></label><label class="btn alt" style="display:block;text-align:center">⬆ Upload<input type="file" accept="image/*" multiple hidden onchange="phAdd(this.files)"></label></div></div>`
+:`<div class="card"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pc" style="width:auto"> Patient has given consent for clinical photography</label><button class="btn" onclick="phConsent()">Record consent</button></div>`)
++cmp+`<div class="row" style="margin-top:10px"><h3 style="flex:1">Timeline (${L.length})</h3><select onchange="ph.f=this.value;phRender()" style="flex:0 0 120px"><option value="">All areas</option>${AREAS.map(a=>`<option ${ph.f===a?"selected":""}>${a}</option>`).join("")}</select></div>`
++`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px">${L.map(x=>`<div onclick="phSel(${x.id})" style="border:3px solid ${ph.sel.includes(x.id)?"var(--teal)":"transparent"};border-radius:10px;overflow:hidden;background:#f3fafa"><img src="${u(x)}" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><small style="display:block;padding:2px 4px">${fd(x.date)} · ${esc(x.area)}${x.note?"<br>"+esc(x.note):""}</small><button class="chip" style="margin:2px 4px 4px" onclick="event.stopPropagation();phRemove(${x.id})">Delete</button></div>`).join("")}</div>`
++(L.length?"":"<small>No photos yet.</small>")+`<div class="row"><button class="btn alt" onclick="ptView('${ph.pid}')">Back to patient</button><button class="btn alt" onclick="closeM()">Close</button></div>`;$("#modal").style.display="block"}
+function phSel(id){ph.sel=ph.sel.includes(id)?ph.sel.filter(x=>x!==id):ph.sel.length>=2?[ph.sel[1],id]:[...ph.sel,id];phRender()}
+function phConsent(){if(!$("#pc").checked){alert("Tick the consent box first");return}D.pts.find(x=>x.id===ph.pid).consent=today();save();phRender()}
+async function phAdd(files){const p=D.pts.find(x=>x.id===ph.pid);if(!p||!p.consent){alert("Record patient consent first");return}
+try{for(let i=0;i<files.length;i++){const f=files[i];if(!f.type||!f.type.startsWith("image/"))continue;await phPut({id:Date.now()+i,pid:ph.pid,date:ph.date||today(),area:ph.area,note:ph.note,name:f.name,type:f.type,consent:p.consent,blob:f})}
+ph.list=await phAll(ph.pid);phRender()}catch(e){alert("Could not save photo: "+e.message)}}
+async function phRemove(id){if(!confirm("Delete this photo?"))return;await phDel(id);ph.sel=ph.sel.filter(x=>x!==id);ph.list=await phAll(ph.pid);phRender()}
+
+function photo(){$("#app").innerHTML=`<h3>Before / after photos</h3><input placeholder="Search patient by name, phone or ID" value="${esc(q)}" oninput="q=this.value;phList()" style="margin-bottom:10px"><div id="pl"></div>`;phList()}
+function phList(){const s=q.toLowerCase(),l=D.pts.filter(p=>!s||(p.name+" "+p.mob+" "+p.id).toLowerCase().includes(s));
+$("#pl").innerHTML=l.length?l.map(p=>`<div class="card item" onclick="phView('${p.id}')"><div class="av">${esc((p.name||"?").charAt(0).toUpperCase())}</div><div style="flex:1"><b>${esc(p.name)}</b> <small>${esc(p.age)}/${esc(p.sex)}</small><br><small>${p.id} · ${esc(p.mob)}</small></div><span>📷</span></div>`).join(""):"<small>No patients found. Register one in the Patients tab.</small>"}
+
+/* ---- edit header & footer from the prescription screen ---- */
+function hfPrev(id){const x=D.rx.find(r=>r.id===id),e=$("#hfp");if(x&&e)e.innerHTML=sheet(x)}
+function hfSet(k,v,id){D.cfg[k]=v;save();hfPrev(id)}
+function hfOpd(id,i,k,v){D.cfg.opds[i][k]=v;save();hfPrev(id)}
+function hfOpdAdd(id){D.cfg.opds.push({p:"",d:"",t:""});save();hfEdit(id)}
+function hfOpdDel(id,i){D.cfg.opds.splice(i,1);save();hfEdit(id)}
+function hfEdit(id){const x=D.rx.find(r=>r.id===id);if(!x)return;applyPage();const c=D.cfg;
+const fld=(k,l,ph)=>`<label>${l}</label><input value="${esc(c[k]||"")}" placeholder="${esc(ph||"")}" oninput="hfSet('${k}',this.value,${id})">`;
+$("#mc").innerHTML=`<div class="noprint"><h3>Edit header &amp; footer</h3><small>This is printed on every prescription, old ones too. The prescription below updates as you type.</small>
+<div class="card"><h3>Header</h3>${fld("name","Clinic name")}${fld("tag","Tagline")}${fld("hl","Extra line under tagline (optional)")}${fld("doc","Doctor")}${fld("qual","Qualification")}${fld("reg","Registration no. / extra doctor line (optional)","e.g. Reg. No. 2015/03/1234")}${fld("ph","Phone")}</div>
+<div class="card"><h3>Footer</h3>${fld("addr","Address")}<label>Footer note (optional)</label><textarea rows="2" placeholder="e.g. Not valid for medico-legal purposes" oninput="hfSet('fn',this.value,${id})">${esc(c.fn||"")}</textarea>${fld("bfn","Bill footer line (shown on bills)")}
+<label>OPD places &amp; timings</label>${c.opds.map((o,i)=>`<div class="med"><input value="${esc(o.p)}" placeholder="Place" oninput="hfOpd(${id},${i},'p',this.value)"><div class="row" style="margin-top:6px"><input value="${esc(o.d)}" placeholder="Days" oninput="hfOpd(${id},${i},'d',this.value)"><input value="${esc(o.t)}" placeholder="Time" oninput="hfOpd(${id},${i},'t',this.value)"></div><button class="btn red" onclick="hfOpdDel(${id},${i})">Remove</button></div>`).join("")}<button class="btn alt" onclick="hfOpdAdd(${id})">+ Add OPD</button></div>
+<button class="btn" onclick="show(${id})">Done</button></div><div id="hfp" style="margin-top:12px">${sheet(x)}</div>`;$("#modal").style.display="block";$("#modal").scrollTop=0}
+
+/* ---- photo backup / restore (one ZIP, split into parts if very large) ---- */
+let PHLIM=700*1048576;
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipBuild(files){const parts=[],cd=[],enc=new TextEncoder(),now=new Date();let off=0;
+const dt=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),tm=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
+for(const f of files){const nm=enc.encode(f.name),l=new DataView(new ArrayBuffer(30));
+l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x0800,true);l.setUint16(8,0,true);l.setUint16(10,tm,true);l.setUint16(12,dt,true);l.setUint32(14,f.crc,true);l.setUint32(18,f.size,true);l.setUint32(22,f.size,true);l.setUint16(26,nm.length,true);l.setUint16(28,0,true);
+parts.push(l.buffer,nm,f.data);
+const c=new DataView(new ArrayBuffer(46));
+c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,tm,true);c.setUint16(14,dt,true);c.setUint32(16,f.crc,true);c.setUint32(20,f.size,true);c.setUint32(24,f.size,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+cd.push(c.buffer,nm);off+=30+nm.length+f.size}
+let cs=0;cd.forEach(b=>cs+=b.byteLength);
+const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+return new Blob([...parts,...cd,e.buffer],{type:"application/zip"})}
+async function zipRead(file){const n=file.size,tail=Math.min(n,65557),tb=new DataView(await file.slice(n-tail).arrayBuffer());let e=-1;
+for(let i=tail-22;i>=0;i--)if(tb.getUint32(i,true)===0x06054b50){e=i;break}
+if(e<0)throw new Error("not a zip file");
+const total=tb.getUint16(e+10,true),cs=tb.getUint32(e+12,true),co=tb.getUint32(e+16,true);
+if(co===0xFFFFFFFF||cs===0xFFFFFFFF)throw new Error("zip file is too big or not supported");
+const cd=new DataView(await file.slice(co,co+cs).arrayBuffer()),dec=new TextDecoder(),map={};let p=0;
+for(let i=0;i<total;i++){if(cd.getUint32(p,true)!==0x02014b50)throw new Error("zip file is damaged");
+const meth=cd.getUint16(p+10,true),csz=cd.getUint32(p+20,true),nl=cd.getUint16(p+28,true),el=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true),off=cd.getUint32(p+42,true);
+map[dec.decode(new Uint8Array(cd.buffer,p+46,nl))]={meth,csz,off};p+=46+nl+el+cl}
+return map}
+async function zipGet(file,m){const h=new DataView(await file.slice(m.off,m.off+30).arrayBuffer()),st=m.off+30+h.getUint16(26,true)+h.getUint16(28,true),raw=file.slice(st,st+m.csz);
+if(m.meth===0)return raw;
+if(m.meth===8&&typeof DecompressionStream!=="undefined")return await new Response(raw.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+throw new Error("this zip uses a method that is not supported")}
+const phSay=t=>{const s=$("#phst");if(s)s.textContent=t};
+const phSize=b=>b<1048576*1024?Math.round(b/1048576)+" MB":(b/1073741824).toFixed(1)+" GB";
+async function phStat(){try{const a=await phTx("readonly",s=>s.getAll());phSay(a.length?a.length+" photos on this phone ("+phSize(a.reduce((t,r)=>t+(r.blob?r.blob.size:0),0))+")":"No photos on this phone yet.")}catch(e){phSay("")}}
+async function phBk(){try{const all=await phTx("readonly",s=>s.getAll());if(!all.length){alert("There are no photos to back up.");return}
+all.sort((a,b)=>a.id-b.id);const groups=[];let cur=[],sz=0;
+for(const r of all){if(cur.length&&sz+r.blob.size>PHLIM){groups.push(cur);cur=[];sz=0}cur.push(r);sz+=r.blob.size}groups.push(cur);
+let n=0;
+for(let g=0;g<groups.length;g++){const files=[],items=[];
+for(const r of groups[g]){const ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/heic":"heic","image/heif":"heif"})[r.type]||"img";
+const file="photos/"+String(r.pid||"x").replace(/[^A-Za-z0-9_-]/g,"")+"_"+String(r.date||"").replace(/[^0-9-]/g,"")+"_"+String(r.area||"").replace(/[^A-Za-z0-9]/g,"")+"_"+r.id+"."+ext;
+files.push({name:file,data:r.blob,size:r.blob.size,crc:crc32(new Uint8Array(await r.blob.arrayBuffer()))});
+items.push({id:r.id,pid:r.pid,date:r.date,area:r.area,note:r.note||"",name:r.name||"",type:r.type||r.blob.type||"image/jpeg",consent:r.consent||"",file});
+phSay("Preparing photos… "+(++n)+" / "+all.length)}
+const meta=new TextEncoder().encode(JSON.stringify({app:"skin-clinic-photos",v:1,part:g+1,parts:groups.length,items}));
+files.unshift({name:"photos.json",data:meta,size:meta.length,crc:crc32(meta)});
+const a=document.createElement("a");a.href=URL.createObjectURL(zipBuild(files));
+a.download="skin-clinic-photos-"+today()+(groups.length>1?"-part"+(g+1)+"of"+groups.length:"")+".zip";document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(a.href),120000);
+if(g<groups.length-1)await new Promise(r=>setTimeout(r,1500))}
+phSay("Done. "+all.length+" photos saved in "+groups.length+(groups.length>1?" files. Keep all of them safe.":" file. Keep it safe."))}
+catch(e){phSay("");alert("Could not back up photos: "+e.message)}}
+async function phRs(files){if(!files||!files.length)return;let n=0,orphan=0,missing=0;
+try{for(const f of files){const map=await zipRead(f),m=map["photos.json"];
+if(!m)throw new Error("\""+f.name+"\" is not a Skin Clinic photos file");
+const meta=JSON.parse(await(await zipGet(f,m)).text());
+if(meta.app!=="skin-clinic-photos"||!Array.isArray(meta.items))throw new Error("\""+f.name+"\" is not a Skin Clinic photos file");
+for(const it of meta.items){const e=map[it.file];if(!e){missing++;continue}
+const blob=new Blob([await zipGet(f,e)],{type:it.type||"image/jpeg"});
+await phPut({id:it.id,pid:it.pid,date:it.date,area:it.area,note:it.note,name:it.name,type:it.type,consent:it.consent,blob});
+n++;if(!D.pts.some(p=>p.id===it.pid))orphan++;phSay("Restoring photos… "+n)}}
+await phStat();
+alert("Restored "+n+" photos."+(missing?"\n"+missing+" photos were missing inside the file.":"")+(orphan?"\n\n"+orphan+" photos belong to patients that are not on this phone yet. Use Restore backup first, then they will show under the patients.":""))}
+catch(e){await phStat();alert("Could not restore photos"+(n?" (restored "+n+" before the problem)":"")+": "+e.message)}}
+
+/* ---- one-time 12-digit installation PIN (asked once per phone) ---- */
+const ACT=(()=>{
+const SALT="f9512bb0c1ab670e",HASH="a0ba7c379f2128f472f6787c8853ec5716e06d164c8a81bcf0170cd2e1711b89",IT=200000,AK="skinclinic_act_v1",TK="skinclinic_act_try",PL=12,FREE=5;
+const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const w=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function hash(pin){const e=new TextEncoder(),k=await crypto.subtle.importKey("raw",e.encode(pin),"PBKDF2",false,["deriveBits"]);return hex(await crypto.subtle.deriveBits({name:"PBKDF2",salt:e.encode(SALT),iterations:IT,hash:"SHA-256"},k,256))}
+const tr=()=>{try{return JSON.parse(g(TK))||{n:0,u:0}}catch(e){return{n:0,u:0}}};
+const wait=()=>Math.max(0,Math.ceil((tr().u-Date.now())/1000));
+const waitTxt=()=>{const s=wait();return"Too many wrong tries. Try again in "+(s>=60?Math.ceil(s/60)+" min":s+" s")+"."};
+const DEF="Enter the 12-digit installation PIN given to you by the clinic. It is asked only once on this phone.";
+let ov,buf="",busy=false,iv=0,msg="",err=false,after=null;
+function build(){ov=document.createElement("div");ov.id="lock";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Installation PIN");
+const grp='<div class="lk-g">'+"<i></i>".repeat(4)+"</div>";
+ov.innerHTML='<div class="lk-logo"><svg viewBox="0 0 64 64" width="32" height="32"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M32 54C20 46 14 34 18 20c8 2 13 8 14 16 1-8 6-14 14-16 4 14-2 26-14 34z"/><path d="M32 54V30"/></g></svg></div><div class="lk-n" id="lk-n"></div><h2>Installation PIN</h2><p id="lk-m"></p><div class="lk-d" id="lk-dots">'+grp+grp+grp+'</div><div class="lk-pad">'
++[1,2,3,4,5,6,7,8,9].map(n=>'<button type="button" data-k="'+n+'">'+n+'</button>').join("")+'<span></span><button type="button" data-k="0">0</button><button type="button" data-k="b" aria-label="Delete">⌫</button></div>';
+ov.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;b.dataset.k==="b"?back():press(b.dataset.k)});
+document.body.appendChild(ov)}
+function draw(){$("#lk-n").textContent=(D.cfg&&D.cfg.name)||"Skin Clinic";const p=$("#lk-m");p.textContent=msg||DEF;p.className=err?"err":"";
+ov.querySelectorAll(".lk-d i").forEach((e,i)=>e.classList.toggle("on",i<buf.length));
+const dis=busy||wait()>0;ov.querySelectorAll(".lk-pad button").forEach(b=>b.disabled=dis)}
+function setMsg(t,e){msg=t;err=!!e;draw()}
+function shake(){const d=$("#lk-dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")}
+function timer(){clearInterval(iv);iv=setInterval(()=>{if(wait()>0)setMsg(waitTxt(),true);else{clearInterval(iv);setMsg("")}},1000)}
+function press(d){if(busy||wait()>0||buf.length>=PL)return;if(err){msg="";err=false}buf+=d;draw();if(buf.length===PL)submit()}
+function back(){if(busy||!buf)return;if(err){msg="";err=false}buf=buf.slice(0,-1);draw()}
+function done(){ov.style.display="none";document.body.classList.remove("locked");clearInterval(iv);buf="";if(after){const f=after;after=null;f()}}
+async function submit(){const b=buf;busy=true;setMsg("Checking…");let ok;
+try{ok=(await hash(b))===HASH}catch(e){busy=false;buf="";setMsg("This browser cannot check the PIN. Please open the app link in Chrome.",true);return}
+busy=false;
+if(ok){w(AK,"1");w(TK,null);done();return}
+const t=tr();t.n++;if(t.n>=FREE)t.u=Date.now()+Math.min(3600,30*2**(t.n-FREE))*1000;w(TK,JSON.stringify(t));
+buf="";shake();
+if(wait()>0){setMsg(waitTxt(),true);timer()}else{const l=FREE-t.n;setMsg("Wrong PIN. "+l+(l===1?" try":" tries")+" left.",true)}}
+addEventListener("keydown",e=>{if(!ov||ov.style.display!=="flex"||e.ctrlKey||e.metaKey||e.altKey)return;if(/^\d$/.test(e.key)){press(e.key);e.preventDefault()}else if(e.key==="Backspace"){back();e.preventDefault()}});
+return{boot(cb){if(g(AK)==="1"){cb();return}after=cb;build();document.body.classList.add("locked");ov.style.display="flex";if(wait()>0){setMsg(waitTxt(),true);timer()}else draw()}}
+})();
+
+migrate();
+ACT.boot(render);
+let _ip=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();_ip=e;if(localStorage.getItem("noins")||document.getElementById("ins"))return;
+const d=document.createElement("div");d.id="ins";d.className="noprint";d.style.cssText="position:fixed;left:10px;right:10px;bottom:84px;z-index:60;display:flex;gap:8px;align-items:center;background:#0f6b73;color:#fff;padding:10px 12px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:14px";
+d.innerHTML='<span style="flex:1">📲 Install Skin Clinic app on this phone</span><button style="background:#fff;color:#0f6b73;border:0;border-radius:8px;padding:8px 14px;font-weight:700">Install</button><button style="background:none;border:0;color:#fff;font-size:18px">✕</button>';
+const b=d.querySelectorAll("button");b[0].onclick=async()=>{try{_ip.prompt();await _ip.userChoice}catch(x){}d.remove()};b[1].onclick=()=>{try{localStorage.setItem("noins","1")}catch(x){}d.remove()};
+document.body.appendChild(d)});
+addEventListener("appinstalled",()=>{const d=document.getElementById("ins");if(d)d.remove()});
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
